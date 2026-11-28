@@ -1,0 +1,19 @@
+#include "kalmanfilter.hpp"
+
+
+KalmanFilter::KalmanFilter(double dt, double x0, double v0, double sigmaA,
+	       double sigmaZ, double posVariance0, double velVariance0) :
+	       dt_(dt), sigmaA_(sigmaA), sigmaZ_(sigmaZ), R_(sigmaZ * sigmaZ)
+{
+		x_ << x0, v0;
+		H_ << 1, 0;
+		P_ << posVariance0, 0.0,
+		      0.0, velVariance0;
+		F_ << 1, dt,
+		      0, 1;
+
+		Eigen::Vector2d G(0.5 * dt * dt, dt);
+		Q_ = sigmaA * sigmaA * G * G.transpose();
+}
+
+Eigen::Vector2d KalmanFilter::getCurrentState() const { return x_; }
