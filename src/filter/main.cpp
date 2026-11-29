@@ -11,7 +11,6 @@ int main(int argc, const char * argv[])
 		return 0;
 	}
 
-	// Uncomment for simulator loop test
 	Simulator simulator;
 	Measurement currentMeas;
 	KalmanFilter kalmanFilter;
