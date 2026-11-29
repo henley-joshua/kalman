@@ -14,6 +14,7 @@ public:
 	Eigen::Vector2d getCurrentState() const;
 	Eigen::Matrix2d getCurrentP() const;
 	void predictState();
+	void updateSystem(double measuredPosition);
 
 private:
 	double dt_, sigmaA_, sigmaZ_, R_;

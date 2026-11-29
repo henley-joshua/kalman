@@ -26,4 +26,11 @@ void KalmanFilter::predictState()
 	P_ = F_ * P_ * F_.transpose() + Q_;
 }
 
-
+void KalmanFilter::updateSystem(double measuredPosition)
+{
+	double y = measuredPosition - H_ * x_;
+	double s = H_ * P_* H_.transpose() + R_;
+	Eigen::Vector2d kalmanGain = P_ * H_.transpose() * ( 1.0 / s );
+	x_ = x_ + kalmanGain * y;
+	P_ = (Eigen::Matrix2d::Identity() - kalmanGain * H_) * P_;
+}
