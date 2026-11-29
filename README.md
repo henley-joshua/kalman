@@ -14,7 +14,7 @@ cmake --build build
 ```
 
 This will create an output binary `kalman` in the directory `build` which can be run using the command `./build/kalman` or changing directories into `build` and running the binary directly as `./kalman`
-In its current state, this will loop through 51 iterations of stepping through simulated measurement data, printing the noisy position measurement along with the "actual" values.
+In its current state, this will loop through 500 iterations of stepping through simulated measurement data, printing the noisy position measurement along with the "actual" values, and then printing the filtered calculations (which should be more accurate than the noisy measurements).
 
 ## Runtime Flags
 
@@ -26,6 +26,12 @@ The simulator class exists to provide pseudo-random data to the kalman filter. T
 The simulator uses random's std::mt19937 to generate a pseudo-random value, and then std::normal_distribution turns this values into Gaussian noise according to the normal distribution, as a Kalman filter would expect.
 
 std::random_device exists to generate a random seed each run so that no two runs are the same. In any case, this value exists in the constructor for testing purposes. Repeating the same seed multiple times can allow for confirming fixes/changes to the Kalman filter have worked with the same data. Down the line, this could potentially open the door to visualizing how changing variances affects the filter's results compared to the actual position of the measured object.
+
+## Kalman Filter
+
+The `KalmanFilter` class exists to serve as the filter for the measured data. The current implementation works for simple, linear 2D position measurements (retrieved from the `Simluator` class steps).
+
+A public getter exists to retrieve the system model's position and velocity vector at any point. After the filter's `predictState` and `updateSystem` functions are called, the filter has effectively produced its final values by combining its own predicted state with the latest measurement (passed to `updateSystem`).
 
 ## Dependencies
 
