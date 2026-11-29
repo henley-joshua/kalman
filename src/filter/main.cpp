@@ -10,7 +10,6 @@ int main(int argc, const char * argv[])
 		return 0;
 	}
 
-	std::cout << "hello world!\n\n";
 	Simulator simulator;
 	Measurement currentMeas;
 	for (size_t i = 0; i <= 50; i++) {
