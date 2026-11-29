@@ -5,8 +5,12 @@
 
 int main(int argc, const char * argv[])
 {
-	std::cout << "hello world!\n\n";
+	if (argc > 1 && (std::string(argv[1]) == "--version" || std::string(argv[1]) == "-V")) {
+		std::cout << "Kalman version " << KALMAN_VERSION << "\n";
+		return 0;
+	}
 
+	std::cout << "hello world!\n\n";
 	Simulator simulator;
 	Measurement currentMeas;
 	for (size_t i = 0; i <= 50; i++) {
