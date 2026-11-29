@@ -14,7 +14,7 @@ cmake --build build
 ```
 
 This will create an output binary `kalman` in the directory `build` which can be run using the command `./build/kalman` or changing directories into `build` and running the binary directly as `./kalman`
-In its current state, this will loop through 500 iterations of stepping through simulated measurement data, printing the noisy position measurement along with the "actual" values, and then printing the filtered calculations (which should be more accurate than the noisy measurements).
+In its current state, this will loop through 501 iterations of stepping through simulated measurement data, printing the noisy position measurement along with the "actual" values, and then printing the filtered calculations (which should be more accurate than the noisy measurements).
 
 ## Runtime Flags
 
