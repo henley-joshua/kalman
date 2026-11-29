@@ -17,3 +17,13 @@ KalmanFilter::KalmanFilter(double dt, double x0, double v0, double sigmaA,
 }
 
 Eigen::Vector2d KalmanFilter::getCurrentState() const { return x_; }
+
+Eigen::Matrix2d KalmanFilter::getCurrentP() const { return P_; }
+
+void KalmanFilter::predictState()
+{
+	x_ = F_ * x_;
+	P_ = F_ * P_ * F_.transpose() + Q_;
+}
+
+
