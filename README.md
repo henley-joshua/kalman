@@ -4,7 +4,7 @@
 
 When cloning this repository, set the `--recursive` flag to include submodule dependencies.
 
-This project uses CMake to compile its binary. Ensure cmake >= 3.23 is available on your machine prior to attempting compilation. Refer to the [CMake Documentation](https://cmake.org/cmake/help/latest/guide/tutorial/Before%20You%20Begin.html#getting-cmake) for installation guidance.
+This project uses CMake to compile its binary. Ensure `cmake >= 3.23` is available on your machine prior to attempting compilation. Refer to the [CMake Documentation](https://cmake.org/cmake/help/latest/guide/tutorial/Before%20You%20Begin.html#getting-cmake) for installation guidance.
 
 Run the following commands from the project root to compile and run the program in linux:
 
