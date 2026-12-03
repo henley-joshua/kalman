@@ -55,6 +55,7 @@ if( BUILD_PYTHON_BINDINGS )
 		OUTPUT_STRIP_TRAILING_WHITESPACE OUTPUT_VARIABLE nanobind_ROOT)
 	find_package(nanobind CONFIG REQUIRED)
 
-	nanobind_add_module(kalman_ext src/matplotlib/bindings.cpp)
+	nanobind_add_module(kalman_ext src/pyplotting/bindings.cpp)
 	target_link_libraries(kalman_ext PRIVATE kalman_core)
+	install(TARGETS kalman_ext LIBRARY DESTINATION .)
 endif()

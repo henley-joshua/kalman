@@ -1,10 +1,12 @@
 #include <nanobind/nanobind.h>
+#include <nanobind/eigen/dense.h>
 #include "simulate.hpp"
 #include "kalmanfilter.hpp"
 
 
 NB_MODULE(kalman_ext, m) {
 	nanobind::class_<Measurement>(m, "Measurement")
+		.def(nanobind::init<>())
 		.def_ro("noisyPosition", &Measurement::noisyPosition)
 		.def_ro("truePosition", &Measurement::truePosition)
 		.def_ro("trueVelocity", &Measurement::trueVelocity);
