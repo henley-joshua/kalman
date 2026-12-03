@@ -56,4 +56,5 @@ if( BUILD_PYTHON_BINDINGS )
 	find_package(nanobind CONFIG REQUIRED)
 
 	nanobind_add_module(kalman_ext src/matplotlib/bindings.cpp)
+	target_link_libraries(kalman_ext PRIVATE kalman_core)
 endif()
