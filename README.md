@@ -16,6 +16,28 @@ cmake --build build
 This will create an output binary `kalman` in the directory `build` which can be run using the command `./build/kalman` or changing directories into `build` and running the binary directly as `./kalman`
 In its current state, this will loop through 501 iterations of stepping through simulated measurement data, printing the noisy position measurement along with the "actual" values, and then printing the filtered calculations (which should be more accurate than the noisy measurements).
 
+## Usage
+
+Currently, the project uses nanobind to provide an interface for running the simulation and filter in python. The purpose is to provide an early stage plot of the filter before a proper front end is implemented.
+
+**Before you run:**
+Ensure the following are setup on your machine:
+- C++17 compiler
+- Cmake
+- Python >= 3.12
+- Poetry
+
+To build for a python run, change directories to `${PROJECT_ROOT}/src/pyplotting` and run the following:
+
+```
+poetry install
+```
+
+After running this, use poetry to run the python script:
+```
+poetry run python src/pyplotting/__init__.py
+```
+
 ## Runtime Flags
 
 * --version, -V: Display the version of the current binary

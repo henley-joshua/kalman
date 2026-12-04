@@ -1,0 +1,25 @@
+[project]
+name = "pyplotting"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "henley-joshua",email = "henleyjoshua107@yahoo.com"}
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "nanobind (>=3.1.0,<4.0.0)",
+    "numpy (>=2.5.5,<3.0.0)",
+    "kalman @ file:///home/joshua/kalman",
+    "matplotlib (>=3.11.2,<4.0.0)",
+]
+
+[tool.poetry]
+packages = [{include = "pyplotting", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.dependencies]
+kalman = {develop = true}
