@@ -20,7 +20,7 @@ In its current state, this will loop through 501 iterations of stepping through 
 
 Currently, the project uses nanobind to provide an interface for running the simulation and filter in python. The purpose is to provide an early stage plot of the filter before a proper front end is implemented.
 
-*Before you run:*
+**Before you run:**
 Ensure the following are setup on your machine:
 - C++17 compiler
 - Cmake
