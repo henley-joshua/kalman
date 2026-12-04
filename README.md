@@ -1,7 +1,13 @@
 # Kalman
 
-![Kalman filter comparison](docs/images/kalman_filter.svg)
-![Kalman filter error](docs/images/kalman_filter_error.svg)
+![C++17](https://img.shields.io/badge/C%2B%2B-17-blue)
+![Python](https://img.shields.io/badge/python-3.12.%2B-blue)
+![nanobind](https://img.shields.io/badge/bindings-nanobind-orange)
+
+<p align="center">
+    <img src="docs/images/kalman_filter.svg" width="49%" alt="Position tracking">
+    <img src="docs/images/kalman_filter_error.svg" width="49%" alt="Running RMSE">
+</p>
 
 ## Compiling
 
