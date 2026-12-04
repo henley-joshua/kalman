@@ -1,5 +1,8 @@
 # Kalman
 
+![Kalman filter comparison](docs/images/kalman_filter.svg)
+![Kalman filter error](docs/images/kalman_filter_error.svg)
+
 ## Compiling
 
 When cloning this repository, set the `--recursive` flag to include submodule dependencies.
