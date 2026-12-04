@@ -5,7 +5,7 @@ import numpy as np
 plt.style.use("tableau-colorblind10")
 
 def plotSimple(timeArr, truePositionArr, noisyPositionArr, filteredArr):
-    fig, ax = plt.subplots()
+    fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
     ax.plot(timeArr, truePositionArr, color="black", label="True Position")
     ax.plot(timeArr, noisyPositionArr, color="blue", label="Measured Position")
     ax.plot(timeArr, filteredArr, color="green", label="Filtered Position")
@@ -13,18 +13,18 @@ def plotSimple(timeArr, truePositionArr, noisyPositionArr, filteredArr):
     ax.set_ylabel("Position (m)")
     ax.set_title("Linear Kalman Filter Comparison")
     ax.legend()
-    fig.savefig("kalman_filter.svg", dpi=150, bbox_inches="tight")
+    fig.savefig("kalman_filter.svg", dpi=150)
 
 def plotError(timeArr, noisyErr, filteredErr):
     n = np.arange(1, len(timeArr) + 1)
-    fig, ax = plt.subplots()
+    fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
     ax.plot(timeArr, np.sqrt(np.cumsum(noisyErr**2) / n), "-", color="blue", label="Measurement RMSE")
     ax.plot(timeArr, np.sqrt(np.cumsum(filteredErr**2) / n), "-", color="green", label="Filtered RMSE")
     ax.set_xlabel("Time (s)")
     ax.set_ylabel("Running RMSE (m)")
     ax.set_title("Linear Kalman Filter Error Comparison")
     ax.legend()
-    fig.savefig("kalman_filter_error.svg", dpi=150, bbox_inches="tight")
+    fig.savefig("kalman_filter_error.svg", dpi=150)
 
 
 def main():
