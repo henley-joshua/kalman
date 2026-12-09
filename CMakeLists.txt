@@ -19,6 +19,7 @@ target_compile_options(kalman_warnings INTERFACE
 add_library(kalman_core
 		src/filter/simulate.cpp
 		src/filter/kalmanfilter.cpp
+		src/filter/runfilter.cpp
 )
 
 target_include_directories(kalman_core PUBLIC

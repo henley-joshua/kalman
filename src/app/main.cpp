@@ -1,8 +1,10 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <thread>
 #include "kalmanfilter.hpp"
 #include "simulate.hpp"
+#include "runfilter.hpp"
 
 int main(int argc, const char * argv[])
 {
@@ -12,22 +14,9 @@ int main(int argc, const char * argv[])
 	}
 
 	Simulator simulator;
-	Measurement currentMeas;
 	KalmanFilter kalmanFilter;
-	for (size_t i = 0; i <= 500; i++) {
-		std::cout << "Step: " << i << "\n";
-		currentMeas = simulator.step();
-		std::cout << "Current noisy position value: " << currentMeas.noisyPosition << "\n";
-		std::cout << "Current true position value: " << currentMeas.truePosition << "\n";
-		std::cout << "Current true velocity value: " << currentMeas.trueVelocity << "\n\n";
-
-		// Apply filter and print filtered values
-		kalmanFilter.predictState();
-		kalmanFilter.updateSystem(currentMeas.noisyPosition);
-		Eigen::Vector2d currentState = kalmanFilter.getCurrentState();
-		std::cout << "Current state position: " << currentState[0] << "\n";
-		std::cout << "Current state velocity: " << currentState[1] << "\n\n";
-	}
+	size_t iterations = 25;
+	std::thread logThread(logFilter, simulator, kalmanFilter, iterations);
 
 	return 0;
 }
