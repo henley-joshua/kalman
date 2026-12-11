@@ -4,3 +4,9 @@
 [submodule "deps/googletest"]
 	path = deps/googletest
 	url = https://github.com/google/googletest.git
+[submodule "deps/crow"]
+	path = deps/crow
+	url = https://github.com/CrowCpp/Crow.git
+[submodule "deps/asio"]
+	path = deps/asio
+	url = https://github.com/chriskohlhoff/asio.git

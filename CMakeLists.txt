@@ -1,4 +1,4 @@
-cmake_minimum_required (VERSION 3.23 FATAL_ERROR)
+cmake_minimum_required (VERSION 3.25 FATAL_ERROR)
 
 project (kalman VERSION 0.1.0 LANGUAGES CXX)
 
@@ -16,6 +16,11 @@ target_compile_options(kalman_warnings INTERFACE
     $<$<CXX_COMPILER_ID:MSVC>:/W4>
 )
 
+set(ASIO_INCLUDE_DIR ${PROJECT_SOURCE_DIR}/deps/asio/asio/include CACHE PATH "Standalone Asio headers" FORCE)
+set(CROW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(CROW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+add_subdirectory(deps/crow SYSTEM)
+
 add_library(kalman_core
 		src/filter/simulate.cpp
 		src/filter/kalmanfilter.cpp
@@ -28,7 +33,10 @@ target_include_directories(kalman_core PUBLIC
 target_include_directories(kalman_core SYSTEM PUBLIC
 				${PROJECT_SOURCE_DIR}/deps/eigen
 )
-target_link_libraries(kalman_core PRIVATE kalman_warnings)
+target_link_libraries(kalman_core
+	PUBLIC Crow::Crow
+	PRIVATE kalman_warnings
+)
 
 add_subdirectory(src/app)
 
