@@ -1,5 +1,6 @@
 add_executable(kalman
 		main.cpp
+		kalmansocket.cpp
 )
 
 target_link_libraries(kalman PRIVATE kalman_core kalman_warnings)
