@@ -1,6 +1,6 @@
 cmake_minimum_required (VERSION 3.25 FATAL_ERROR)
 
-project (kalman VERSION 0.1.0 LANGUAGES CXX)
+project (kalman VERSION 0.2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -20,6 +20,7 @@ set(ASIO_INCLUDE_DIR ${PROJECT_SOURCE_DIR}/deps/asio/asio/include CACHE PATH "St
 set(CROW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(CROW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 add_subdirectory(deps/crow SYSTEM)
+add_subdirectory(deps/nlohmann_json SYSTEM)
 
 add_library(kalman_core
 		src/filter/simulate.cpp
@@ -35,6 +36,10 @@ target_include_directories(kalman_core SYSTEM PUBLIC
 )
 target_link_libraries(kalman_core
 	PUBLIC Crow::Crow
+	PRIVATE kalman_warnings
+)
+target_link_libraries(kalman_core
+	PUBLIC nlohmann_json::nlohmann_json
 	PRIVATE kalman_warnings
 )
 
